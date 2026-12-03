@@ -94,6 +94,19 @@ namespace OpenVinoSharp
         }
 
         /// <summary>
+        /// 检查当前 Core runtime 的原生入口；只在调用时加载 Core，不加载 GenAI。
+        /// Checks an entry point in the loaded Core runtime; GenAI is not loaded.
+        /// </summary>
+        /// <param name="functionName">例如 ov_core_compile_model_props / For example ov_core_compile_model_props.</param>
+        /// <returns>入口存在时为 true；runtime 本身无法加载时抛出加载异常 / True if exported; load errors propagate.</returns>
+        public static bool IsFunctionAvailable(string functionName)
+        {
+            if (string.IsNullOrWhiteSpace(functionName))
+                throw new ArgumentException("Entry point cannot be empty.", nameof(functionName));
+            return NativeLibraryLoader.IsFunctionAvailable(functionName);
+        }
+
+        /// <summary>
         /// 设置日志回调函数 / Set log callback function
         /// </summary>
         /// <param name="func">日志回调函数 / Log callback function</param>

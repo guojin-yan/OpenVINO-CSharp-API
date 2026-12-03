@@ -711,6 +711,18 @@ namespace OpenVinoSharp
         /// </summary>
         private void CompileModelWithProperties(IntPtr modelPtr, string device_name, Dictionary<string, string> properties, ref IntPtr compiled_model_ptr)
         {
+            if (NativeLibraryLoader.IsFunctionAvailable(nameof(ov_core_compile_model_props)))
+            {
+                IntPtr result = IntPtr.Zero;
+                using (var nativeProperties = new NativePropertyArray(properties))
+                    ExceptionHandler.ThrowOnError(StringUtils.WithUtf8Ptr(device_name, devicePtr =>
+                        ov_core_compile_model_props(_ptr, modelPtr, devicePtr, nativeProperties.Count, nativeProperties.Items, ref result)));
+                compiled_model_ptr = result;
+                return;
+            }
+            if (properties.Count > 3)
+                throw RuntimeCompatibility.MissingFunction("openvino_c", nameof(ov_core_compile_model_props), "2026.4.0");
+
             // 使用ArrayPool减少内存分配 / Use ArrayPool to reduce memory allocation
             IntPtr[] inputs = new IntPtr[properties.Count * 2];
             int idx = 0;
@@ -751,6 +763,18 @@ namespace OpenVinoSharp
 
         private void CompileModelFromFileWithProperties(string model_path, string device_name, Dictionary<string, string> properties, ref IntPtr compiled_model_ptr)
         {
+            if (NativeLibraryLoader.IsFunctionAvailable(nameof(ov_core_compile_model_from_file_props)))
+            {
+                IntPtr result = IntPtr.Zero;
+                using (var nativeProperties = new NativePropertyArray(properties))
+                    ExceptionHandler.ThrowOnError(StringUtils.WithUtf8Ptrs(model_path, device_name, (pathPtr, devicePtr) =>
+                        ov_core_compile_model_from_file_props(_ptr, pathPtr, devicePtr, nativeProperties.Count, nativeProperties.Items, ref result)));
+                compiled_model_ptr = result;
+                return;
+            }
+            if (properties.Count > 3)
+                throw RuntimeCompatibility.MissingFunction("openvino_c", nameof(ov_core_compile_model_from_file_props), "2026.4.0");
+
             IntPtr[] inputs = new IntPtr[properties.Count * 2];
             int idx = 0;
             foreach (var item in properties)
@@ -794,6 +818,18 @@ namespace OpenVinoSharp
         /// </summary>
         private void CompileModelFromFileUnicodeWithProperties(string model_path, string device_name, Dictionary<string, string> properties, ref IntPtr compiled_model_ptr)
         {
+            if (NativeLibraryLoader.IsFunctionAvailable(nameof(ov_core_compile_model_from_file_unicode_props)))
+            {
+                IntPtr result = IntPtr.Zero;
+                using (var nativeProperties = new NativePropertyArray(properties))
+                    ExceptionHandler.ThrowOnError(StringUtils.WithUtf8Ptr(device_name, devicePtr => InvokeUnicodePathApi(() =>
+                        ov_core_compile_model_from_file_unicode_props(_ptr, model_path, devicePtr, nativeProperties.Count, nativeProperties.Items, ref result))));
+                compiled_model_ptr = result;
+                return;
+            }
+            if (properties.Count > 3)
+                throw RuntimeCompatibility.MissingFunction("openvino_c", nameof(ov_core_compile_model_from_file_unicode_props), "2026.4.0");
+
             IntPtr[] inputs = new IntPtr[properties.Count * 2];
             int idx = 0;
             foreach (var item in properties)
@@ -1021,6 +1057,16 @@ namespace OpenVinoSharp
                 throw new ArgumentException("参数不能为空", nameof(device_name));
             if (properties == null || properties.Count == 0) return;
 
+            if (NativeLibraryLoader.IsFunctionAvailable(nameof(ov_core_set_properties)))
+            {
+                using (var nativeProperties = new NativePropertyArray(properties))
+                    ExceptionHandler.ThrowOnError(StringUtils.WithUtf8Ptr(device_name, devicePtr =>
+                        ov_core_set_properties(_ptr, devicePtr, nativeProperties.Count, nativeProperties.Items)));
+                return;
+            }
+            if (properties.Count > 3)
+                throw RuntimeCompatibility.MissingFunction("openvino_c", nameof(ov_core_set_properties), "2026.4.0");
+
             IntPtr[] inputs = new IntPtr[properties.Count * 2];
             int idx = 0;
             foreach (var item in properties)
@@ -1131,6 +1177,22 @@ namespace OpenVinoSharp
         /// <returns>远程上下文指针 / Remote context pointer</returns>
         public IntPtr CreateContext(string deviceName) => create_context(deviceName);
 
+        /// <summary>创建带属性的远程上下文（非空属性需要 2026.4+）/ Creates a context with properties (2026.4+ for non-empty properties).</summary>
+        public IntPtr CreateContext(string deviceName, Dictionary<string, string> properties)
+        {
+            ThrowIfDisposed();
+            if (string.IsNullOrEmpty(deviceName))
+                throw new ArgumentException("Device name cannot be empty.", nameof(deviceName));
+            if (properties == null || properties.Count == 0)
+                return create_context(deviceName);
+            IntPtr result = IntPtr.Zero;
+            using (var nativeProperties = new NativePropertyArray(properties))
+                ExceptionHandler.ThrowOnError(StringUtils.WithUtf8Ptr(deviceName, devicePtr =>
+                    ov_core_create_context_props(_ptr, devicePtr, nativeProperties.Count, nativeProperties.Items, ref result)));
+            return result;
+        }
+
+
         /// <summary>
         /// 获取默认远程上下文 / Get default remote context
         /// </summary>
@@ -1183,6 +1245,24 @@ namespace OpenVinoSharp
         /// <param name="context">远程上下文指针 / Remote context pointer</param>
         /// <returns>编译后的模型 / Compiled model</returns>
         public CompiledModel CompileModelWithContext(Model model, IntPtr context) => compile_model_with_context(model, context);
+
+        /// <summary>在远程上下文中使用属性编译模型（非空属性需要 2026.4+）/ Compiles with context properties (2026.4+ for non-empty properties).</summary>
+        public CompiledModel CompileModelWithContext(Model model, IntPtr context, Dictionary<string, string> properties)
+        {
+            ThrowIfDisposed();
+            if (model == null)
+                throw new ArgumentNullException(nameof(model));
+            if (context == IntPtr.Zero)
+                throw new ArgumentException("Context cannot be zero.", nameof(context));
+            if (properties == null || properties.Count == 0)
+                return compile_model_with_context(model, context);
+            IntPtr result = IntPtr.Zero;
+            using (var nativeProperties = new NativePropertyArray(properties))
+                ExceptionHandler.ThrowOnError(ov_core_compile_model_with_context_props(
+                    _ptr, model.OvPtr, context, nativeProperties.Count, nativeProperties.Items, ref result));
+            return new CompiledModel(result);
+        }
+
 
         #endregion
 

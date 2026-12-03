@@ -14,7 +14,7 @@ namespace OpenVinoSharp.native
     /// All strings are passed as UTF-8 pointers to avoid default ANSI differences across .NET target frameworks.
     /// </para>
     /// </summary>
-    internal static class GenAINativeMethods
+    internal static partial class GenAINativeMethods
     {
         private const string GenAILibrary = "openvino_genai_c";
 

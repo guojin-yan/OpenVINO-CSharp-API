@@ -12,7 +12,7 @@
 [![Build](https://github.com/guojin-yan/OpenVINO-CSharp-API/actions/workflows/build.yml/badge.svg?branch=csharp3.3)](https://github.com/guojin-yan/OpenVINO-CSharp-API/actions/workflows/build.yml)
 [![Stars](https://img.shields.io/github/stars/guojin-yan/OpenVINO-CSharp-API?style=flat&logo=github)](https://github.com/guojin-yan/OpenVINO-CSharp-API/stargazers)
 [![.NET](https://img.shields.io/badge/.NET-4.6%20%7C%205.0%20%7C%206.0%20%7C%207.0%20%7C%208.0%20%7C%209.0%20%7C%2010.0-blue)](https://dotnet.microsoft.com/)
-[![OpenVINO](https://img.shields.io/badge/OpenVINO-2026.3-orange)](https://www.intel.com/content/www/us/en/developer/tools/openvino-toolkit/overview.html)
+[![OpenVINO](https://img.shields.io/badge/OpenVINO-2026.5-orange)](https://www.intel.com/content/www/us/en/developer/tools/openvino-toolkit/overview.html)
 
 English | [简体中文](README.md)
 
@@ -20,16 +20,16 @@ Intel Distribution [OpenVINO™](https://www.intel.com/content/www/us/en/develop
 
 **OpenVINO C# API is a .NET wrapper library for Intel OpenVINO, enabling C# developers to run deep learning model inference with high performance on Windows, Linux, and macOS. Supports mainstream models like YOLO, ResNet, BERT, etc.**
 
-The current stable version is **OpenVINO™ C# API 3.3.1**, paired with the OpenVINO 2026.3 runtime.
+The current stable version is **OpenVINO™ C# API 3.4.0**, with OpenVINO 2026.5 recommended. Older runtimes retain the features whose native entry points they provide.
 
-## 📢 3.3.1 Update Summary
+## 📢 3.4.0 Update Summary
 
-- Aligns with OpenVINO Core 2026.3 while keeping existing Core inference APIs compatible.
-- Provides optional `OpenVinoSharp.GenAI` wrappers for LLM, Whisper, and VLM scenarios.
-- Uses `ChatHistory` and `GenerateWithHistory()` for multi-turn VLM conversations.
-- Provides matching OpenVINO 2026.3 Core and GenAI runtime packages for Windows, Linux, and macOS.
+- Aligns with OpenVINO Core / GenAI 2026.5 while preserving existing Core, LLM, Whisper, and VLM usage.
+- Adds text-to-speech wrappers and a WAV sample for the official SpeechT5, Kokoro, and Qwen3-TTS model APIs.
+- Uses Core property arrays for more property pairs, with legacy calls retained for older runtimes.
+- Checks new entry points when used; unused new features do not block existing functionality.
 
-[Read the complete 3.3.1 release notes](https://github.com/guojin-yan/OpenVINO-CSharp-API/blob/csharp3.3/docs/release-notes/3.3.1.md) · [Browse all releases](https://github.com/guojin-yan/OpenVINO-CSharp-API/tree/csharp3.3/docs/release-notes)
+[Read the complete 3.4.0 release notes](https://github.com/guojin-yan/OpenVINO-CSharp-API/blob/csharp3.3/docs/release-notes/3.4.0.md) · [API / runtime compatibility](https://github.com/guojin-yan/OpenVINO-CSharp-API/blob/csharp3.3/docs/runtime-compatibility.md) · [Browse all releases](https://github.com/guojin-yan/OpenVINO-CSharp-API/blob/csharp3.3/docs/release-notes/README.md)
 
 Finally, if you have any questions during use, you can communicate and contact me. We also welcome C# developers to join OpenVINO™ C# API development.
 
@@ -256,7 +256,7 @@ OpenVINO.CSharp.API/
 ### Requirements
 
 - .NET SDK 5.0 or higher (or Visual Studio 2019+)
-- OpenVINO Runtime 2026.3+
+- OpenVINO Runtime 2026.5 recommended; choose older runtimes by the features you use (see [compatibility](https://github.com/guojin-yan/OpenVINO-CSharp-API/blob/csharp3.3/docs/runtime-compatibility.md))
 
 ### Build Steps
 

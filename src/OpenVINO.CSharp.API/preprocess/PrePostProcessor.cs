@@ -546,7 +546,8 @@ namespace OpenVinoSharp.preprocess
                 return;
             }
 
-            if (sub_names.Length > 4)
+            bool useArray = NativeLibraryLoader.IsFunctionAvailable(nameof(ov_preprocess_input_tensor_info_set_color_format_with_subnames));
+            if (!useArray && sub_names.Length > 4)
                 throw new NotSupportedException("A maximum of four color plane sub-names is supported by this wrapper. / 当前封装最多支持四个颜色平面子名称。");
 
             for (int i = 0; i < sub_names.Length; i++)
@@ -559,6 +560,12 @@ namespace OpenVinoSharp.preprocess
             try
             {
                 UIntPtr size = StringUtils.ToNativeSize((ulong)sub_names.Length);
+                if (useArray)
+                {
+                    ExceptionHandler.ThrowOnError(ov_preprocess_input_tensor_info_set_color_format_with_subnames(
+                        _ptr, (uint)color_format, size, ptrArray));
+                    return;
+                }
                 ExceptionStatus status;
                 switch (sub_names.Length)
                 {

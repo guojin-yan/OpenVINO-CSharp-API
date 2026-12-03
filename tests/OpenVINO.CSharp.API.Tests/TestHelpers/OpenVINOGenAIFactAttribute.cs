@@ -20,7 +20,7 @@ namespace OpenVinoSharp.Tests
         {
             try
             {
-                ConfigureLocalRuntimeHint();
+                TestRuntimeConfiguration.Initialize();
                 OpenVinoSharp.GenAI.GenAI.Initialize();
                 _isAvailable = true;
                 _skipReason = null;
@@ -51,13 +51,6 @@ namespace OpenVinoSharp.Tests
         /// </summary>
         public static string? AvailabilityError => _skipReason;
 
-        private static void ConfigureLocalRuntimeHint()
-        {
-            const string localRuntimeRoot = @"E:\OpenVINOSharp\openvino\openvino_genai_windows_2026.3.0.0_x86_64";
-            string? current = Environment.GetEnvironmentVariable("OPENVINO_GENAI_RUNTIME_DIR");
-            if (string.IsNullOrEmpty(current) && Directory.Exists(localRuntimeRoot))
-                Environment.SetEnvironmentVariable("OPENVINO_GENAI_RUNTIME_DIR", localRuntimeRoot);
-        }
     }
 
     /// <summary>
@@ -93,6 +86,19 @@ namespace OpenVinoSharp.Tests
             if (string.IsNullOrWhiteSpace(modelPath))
                 throw new InvalidOperationException($"Environment variable {environmentVariable} is not set.");
             return modelPath;
+        }
+    }
+
+    public sealed class OpenVINOTextToSpeechFactAttribute : FactAttribute
+    {
+        public OpenVINOTextToSpeechFactAttribute(string? modelEnvironmentVariable = null)
+        {
+            if (!OpenVINOGenAIFactAttribute.IsAvailable)
+                Skip = OpenVINOGenAIFactAttribute.AvailabilityError;
+            else if (!OpenVinoSharp.GenAI.GenAI.IsTextToSpeechAvailable)
+                Skip = "The loaded GenAI runtime does not export all text-to-speech APIs (2026.5+).";
+            else if (modelEnvironmentVariable != null && !Directory.Exists(Environment.GetEnvironmentVariable(modelEnvironmentVariable)))
+                Skip = $"Set {modelEnvironmentVariable} to an exported TTS model with a default voice to run this test.";
         }
     }
 }

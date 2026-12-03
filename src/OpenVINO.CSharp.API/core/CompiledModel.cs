@@ -344,6 +344,30 @@ namespace OpenVinoSharp
         }
 
         /// <summary>
+        /// 批量设置编译模型属性。2026.4+ 使用属性数组；旧 runtime 仍支持单组属性。
+        /// Sets compiled-model properties using the 2026.4+ array API; older runtimes retain single-property support.
+        /// </summary>
+        public void SetProperties(System.Collections.Generic.IDictionary<string, string> properties)
+        {
+            ThrowIfDisposed();
+            if (properties == null)
+                throw new ArgumentNullException(nameof(properties));
+            if (properties.Count == 0)
+                return;
+            if (!NativeLibraryLoader.IsFunctionAvailable(nameof(ov_compiled_model_set_properties)))
+            {
+                if (properties.Count > 1)
+                    throw RuntimeCompatibility.MissingFunction("openvino_c", nameof(ov_compiled_model_set_properties), "2026.4.0");
+                foreach (var property in properties)
+                    set_property(property.Key, property.Value);
+                return;
+            }
+            using (var nativeProperties = new NativePropertyArray(properties))
+                ExceptionHandler.ThrowOnError(ov_compiled_model_set_properties(_ptr, nativeProperties.Count, nativeProperties.Items));
+        }
+
+
+        /// <summary>
         /// 获取编译模型属性 / Get property of compiled model
         /// </summary>
         /// <param name="key">属性键 / Property key</param>

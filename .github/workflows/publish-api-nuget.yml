@@ -100,6 +100,12 @@ jobs:
             Write-Host "Tag $tag does not exist; package will be built."
           }
 
+  compatibility:
+    name: Verify runtime compatibility
+    needs: resolve
+    if: needs.resolve.outputs.skip != 'true'
+    uses: ./.github/workflows/runtime-compatibility.yml
+
   pack:
     name: Pack JYPPX.OpenVINO.CSharp.API
     needs: resolve
@@ -133,6 +139,11 @@ jobs:
           }
 
           Write-Host "Target frameworks: $actual"
+
+          $releaseNotes = "docs/release-notes/$env:PACKAGE_VERSION.md"
+          if (-not (Test-Path -LiteralPath $releaseNotes)) {
+            throw "Missing release notes: $releaseNotes. Add the version notes before publishing."
+          }
 
       - name: Restore
         run: >
@@ -175,7 +186,7 @@ jobs:
 
   publish:
     name: Publish to NuGet feed
-    needs: [resolve, pack]
+    needs: [resolve, pack, compatibility]
     if: ${{ github.ref == 'refs/heads/csharp3.3' && needs.resolve.outputs.skip != 'true' && !inputs.dry_run }}
     runs-on: ubuntu-latest
     environment: nuget
@@ -229,6 +240,10 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+
       - uses: actions/download-artifact@v8
         with:
           name: openvino-csharp-api-nupkg
@@ -238,10 +253,9 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           tag_name: openvino-csharp-api-v${{ needs.resolve.outputs.package_version }}
+          target_commitish: ${{ github.sha }}
           name: OpenVINO CSharp API ${{ needs.resolve.outputs.package_version }}
-          body: |
-            JYPPX.OpenVINO.CSharp.API NuGet package built from
-            `src/OpenVINO.CSharp.API/OpenVINO.CSharp.API.csproj`.
+          body_path: docs/release-notes/${{ needs.resolve.outputs.package_version }}.md
           files: artifacts/*.nupkg
           fail_on_unmatched_files: true
           make_latest: false

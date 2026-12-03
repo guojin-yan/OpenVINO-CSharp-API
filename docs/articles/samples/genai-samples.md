@@ -16,8 +16,10 @@ OpenVINO C# API 3.3 将 OpenVINO GenAI 的核心 pipeline 引入 .NET：文本�
 | `TextGeneration/Benchmark` | 预热、重复迭代、性能指标 | 快速观察延迟和吞吐 |
 | `WhisperSpeechRecognition` | Whisper ASR | 本地语音识别和时间戳 |
 | `VisualLanguageChat` | VLM 图文问答 | 图片 Tensor + 文本 prompt 的多模态推理 |
+| `TextToSpeech` | TTS（API 3.4.0+，runtime 2026.5+） | 单次或批量生成语音，保存 WAV |
 
-图像生成、RAG、语音生成和视频生成没有放进当前示例集，因为对应的托管 pipeline 尚未形成完整稳定封装。当前文档只覆盖已经能在 C# 中明确复现的能力。
+图像生成、RAG 和视频生成没有放进当前示例集，因为对应的托管 pipeline 尚未形成完整稳定封装。
+TTS 的模型要求、声音嵌入和运行命令见[语音生成示例](genai-text-to-speech.md)。
 
 ## 推荐阅读路径
 

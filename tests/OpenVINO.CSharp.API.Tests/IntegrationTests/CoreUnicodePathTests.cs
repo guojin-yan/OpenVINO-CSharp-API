@@ -94,22 +94,30 @@ namespace OpenVinoSharp.Tests.IntegrationTests
         [OpenVINOFact]
         [Trait("Category", TestCategories.Integration)]
         [Trait("Category", TestCategories.RequiresOpenVINO)]
-        public void CompileModelUnicode_WithTooManyProperties_ThrowsArgumentException()
+        public void CompileModelUnicode_WithFourProperties_UsesArrayOrReportsMissingFeature()
         {
-            if (!File.Exists(SourceModelPath))
+            if (!System.Runtime.InteropServices.RuntimeInformation.IsOSPlatform(System.Runtime.InteropServices.OSPlatform.Windows))
                 return;
 
             using var core = new Core();
-            string modelPath = CreateUnicodeModelCopy();
-            var properties = new Dictionary<string, string>
+            string directory = Path.Combine(Path.GetTempPath(), "OpenVINOSharp-属性测试-" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(directory);
+            string modelPath = Path.Combine(directory, "模型.xml");
+            File.Copy(RuntimeCompatibilityTests.ModelPath, modelPath);
+            try
             {
-                { "KEY1", "VALUE1" },
-                { "KEY2", "VALUE2" },
-                { "KEY3", "VALUE3" },
-                { "KEY4", "VALUE4" }
-            };
-
-            Assert.Throws<ArgumentException>(() => core.CompileModelUnicode(modelPath, "CPU", properties));
+                if (Ov.IsFunctionAvailable("ov_core_compile_model_from_file_unicode_props"))
+                {
+                    using var compiled = core.CompileModelUnicode(modelPath, "CPU", RuntimeCompatibilityTests.Properties());
+                    Assert.True(compiled.IsValid);
+                }
+                else
+                    Assert.Throws<NotSupportedException>(() => core.CompileModelUnicode(modelPath, "CPU", RuntimeCompatibilityTests.Properties()));
+            }
+            finally
+            {
+                Directory.Delete(directory, recursive: true);
+            }
         }
 
         private static string CreateUnicodeModelCopy()

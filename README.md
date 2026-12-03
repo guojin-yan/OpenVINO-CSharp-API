@@ -12,7 +12,7 @@
 [![Build](https://github.com/guojin-yan/OpenVINO-CSharp-API/actions/workflows/build.yml/badge.svg?branch=csharp3.3)](https://github.com/guojin-yan/OpenVINO-CSharp-API/actions/workflows/build.yml)
 [![Stars](https://img.shields.io/github/stars/guojin-yan/OpenVINO-CSharp-API?style=flat&logo=github)](https://github.com/guojin-yan/OpenVINO-CSharp-API/stargazers)
 [![.NET](https://img.shields.io/badge/.NET-4.6%20%7C%205.0%20%7C%206.0%20%7C%207.0%20%7C%208.0%20%7C%209.0%20%7C%2010.0-blue)](https://dotnet.microsoft.com/)
-[![OpenVINO](https://img.shields.io/badge/OpenVINO-2026.3-orange)](https://www.intel.com/content/www/us/en/developer/tools/openvino-toolkit/overview.html)
+[![OpenVINO](https://img.shields.io/badge/OpenVINO-2026.5-orange)](https://www.intel.com/content/www/us/en/developer/tools/openvino-toolkit/overview.html)
 
 [English](README_EN.md) | 简体中文
 
@@ -20,16 +20,16 @@
 
 **OpenVINO C# API 是 Intel OpenVINO 的 .NET 封装库，让 C# 开发者能够在 Windows、Linux、macOS 上高性能运行深度学习模型推理，支持 YOLO、ResNet、BERT 等主流模型。**
 
-当前稳定版本为 **OpenVINO™ C# API 3.3.1**，配套 OpenVINO 2026.3 runtime。
+当前稳定版本为 **OpenVINO™ C# API 3.4.0**，推荐配套 OpenVINO 2026.5 runtime；旧 runtime 按实际使用的功能保持兼容。
 
-## 📢 3.3.1 更新摘要
+## 📢 3.4.0 更新摘要
 
-- 对齐 OpenVINO Core 2026.3，现有 Core 推理 API 保持兼容；
-- 提供可选 `OpenVinoSharp.GenAI` 封装，覆盖 LLM、Whisper 和 VLM；
-- VLM 多轮对话使用 `ChatHistory` 与 `GenerateWithHistory()`；
-- 提供 Windows、Linux 和 macOS 对应的 Core/GenAI 2026.3 runtime 包。
+- 对齐 OpenVINO Core / GenAI 2026.5，保留现有 Core、LLM、Whisper 和 VLM 使用方式；
+- 新增文本转语音封装及 WAV 输出示例，支持官方 SpeechT5、Kokoro、Qwen3-TTS 模型接口；
+- Core 属性数组入口支持更多属性；旧 runtime 继续使用原有调用路径；
+- 新功能按实际入口检查能力，不因未使用的新接口而阻止旧功能运行。
 
-[查看 3.3.1 完整版本说明](https://github.com/guojin-yan/OpenVINO-CSharp-API/blob/csharp3.3/docs/release-notes/3.3.1.md) · [查看全部版本记录](https://github.com/guojin-yan/OpenVINO-CSharp-API/tree/csharp3.3/docs/release-notes)
+[查看 3.4.0 完整版本说明](https://github.com/guojin-yan/OpenVINO-CSharp-API/blob/csharp3.3/docs/release-notes/3.4.0.md) · [API / runtime 兼容说明](https://github.com/guojin-yan/OpenVINO-CSharp-API/blob/csharp3.3/docs/runtime-compatibility.md) · [查看全部版本记录](https://github.com/guojin-yan/OpenVINO-CSharp-API/blob/csharp3.3/docs/release-notes/README.md)
 
 最后，如果各位在使用中有什么问题，可以与我沟通联系，也欢迎广大C#开发者加入到OpenVINO™ C# API 开发中。
 
@@ -155,9 +155,9 @@ dotnet run
 | **OpenVINO.runtime.macos-arm64**      | Native bindings for macos-arm64                       | [![NuGet Gallery ](https://badge.fury.io/nu/OpenVINO.runtime.macos-arm64.svg)](https://www.nuget.org/packages/OpenVINO.runtime.macos-arm64/) |
 
 GenAI runtime packages are published only for official archives that also have
-a valid `.sha256` sidecar. For OpenVINO 2026.3, the core matrix currently
-contains Windows, Ubuntu 24/22 x86_64, Ubuntu 22 ARM64, CentOS 8, RHEL 8, and
-macOS ARM64. The GenAI matrix contains Windows, Ubuntu 24/22 x86_64, Ubuntu 22
+a valid `.sha256` sidecar. For OpenVINO 2026.5, the core matrix currently
+contains Windows, Ubuntu 26/24/22 x86_64, Ubuntu 22 ARM64, CentOS 8, RHEL 8, and
+macOS ARM64. The GenAI matrix contains Windows, Ubuntu 26/24/22 x86_64, Ubuntu 22
 ARM64, RHEL 8, and macOS ARM64; platforms without a valid official checksum are
 intentionally skipped.
 
@@ -261,7 +261,7 @@ OpenVINO.CSharp.API/
 ### 环境要求
 
 - .NET SDK 5.0 或更高版本（或 Visual Studio 2019+）
-- OpenVINO Runtime 2026.3+
+- 推荐 OpenVINO Runtime 2026.5；旧版按实际使用的功能选择，见 [兼容说明](https://github.com/guojin-yan/OpenVINO-CSharp-API/blob/csharp3.3/docs/runtime-compatibility.md)
 
 ### 构建步骤
 

@@ -1,6 +1,8 @@
 // Copyright (c) 2026 Guojin Yan
 // Licensed under the Apache-2.0 License.
 
+using System;
+
 namespace OpenVinoSharp.GenAI
 {
     /// <summary>
@@ -36,6 +38,33 @@ namespace OpenVinoSharp.GenAI
         public static bool TryInitialize(out string errorMessage)
         {
             return GenAINativeLibraryLoader.TryEnsureLoaded(out errorMessage);
+        }
+
+        /// <summary>
+        /// 按需检查 GenAI 原生入口；缺少入口返回 false，runtime 加载错误仍抛出。
+        /// Checks a GenAI entry point on demand; missing symbols return false and library load errors propagate.
+        /// </summary>
+        /// <param name="functionName">C API 入口名称 / C API entry point name.</param>
+        public static bool IsFunctionAvailable(string functionName)
+        {
+            if (string.IsNullOrWhiteSpace(functionName))
+                throw new ArgumentException("Entry point cannot be empty.", nameof(functionName));
+            return GenAINativeLibraryLoader.IsFunctionAvailable(functionName);
+        }
+
+        /// <summary>
+        /// 当前 GenAI runtime 是否导出全部文本转语音入口（2026.5+）。读取时才加载 GenAI。
+        /// Whether all text-to-speech entry points are exported (2026.5+). Loads GenAI only when read.
+        /// </summary>
+        public static bool IsTextToSpeechAvailable
+        {
+            get
+            {
+                foreach (string name in native.TextToSpeechCapabilities.TextToSpeechEntryPoints)
+                    if (!IsFunctionAvailable(name))
+                        return false;
+                return true;
+            }
         }
 
         /// <summary>

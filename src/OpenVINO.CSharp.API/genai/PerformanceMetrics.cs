@@ -80,7 +80,7 @@ namespace OpenVinoSharp.GenAI
         /// <summary>每输出 token 推理耗时 / Inference time per output token.</summary>
         public MetricStatistics InferenceTimePerOutputToken => GetStatistics(GenAINativeMethods.ov_genai_perf_metrics_get_ipot);
 
-        /// <summary>吞吐量 token/s / Throughput in tokens per second.</summary>
+        /// <summary>吞吐量：文本为 token/s，语音为 samples/s / Throughput in tokens/s for text or samples/s for speech.</summary>
         public MetricStatistics Throughput => GetStatistics(GenAINativeMethods.ov_genai_perf_metrics_get_throughput);
 
         /// <summary>推理耗时 / Inference duration.</summary>

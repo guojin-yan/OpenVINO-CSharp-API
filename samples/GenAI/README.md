@@ -28,13 +28,14 @@ For the complete local reproduction flow, read [RUNBOOK.md](RUNBOOK.md).
 | `TextGeneration/Benchmark` | `samples/c/text_generation/benchmark_genai_c.c` | Warmup, repeated generation, performance metrics |
 | `WhisperSpeechRecognition` | `samples/c/whisper_speech_recognition/whisper_speech_recognition.c` | Whisper automatic speech recognition |
 | `VisualLanguageChat` | `samples/c/visual_language_chat/vlm_pipeline.c` | Image + text VLM chat |
+| `TextToSpeech` | GenAI 2026.5 speech C API | Single/batch text to WAV, model-specific voice configuration |
 
-The official GenAI repository also contains image generation, RAG, speech
-generation, and video generation samples. They are intentionally not added as
+The official GenAI repository also contains image generation, RAG,
+and video generation samples. They are intentionally not added as
 empty C# samples yet because the corresponding managed pipeline wrappers are
 not complete.
 
-官方 GenAI 仓库还包含图像生成、RAG、语音生成和视频生成示例。当前不会添加空壳
+官方 GenAI 仓库还包含图像生成、RAG 和视频生成示例。当前不会添加空壳
 C# 示例，因为这些 pipeline 的托管封装还没有完成。
 
 ## Quick Local Validation / 快速本地验证
@@ -57,7 +58,14 @@ $image = Join-Path $modelRoot "assets\color_blocks_30.ppm"
 Run all samples and write one log per scenario. The script publishes each sample
 to `out\genai-samples-validation\publish` first, then runs the generated exe so
 the validation path matches a real consumer app more closely. The projects
-restore `JYPPX.OpenVINO.GenAI.runtime.win` 2026.3.0 by default on Windows.
+restore `JYPPX.OpenVINO.GenAI.runtime.win` 2026.5.0 by default on Windows.
+
+The TTS sample has its own [instructions](TextToSpeech/README.md) and requires an
+exported speech model. `RunAllSamples.ps1` continues to run the existing LLM,
+Whisper, and VLM scenarios; run TTS separately when its model is available.
+
+TTS 示例请按[单独说明](TextToSpeech/README.md)准备模型并运行。`RunAllSamples.ps1`
+仍运行现有 LLM、Whisper、VLM 场景，语音生成请在准备好模型后单独执行。
 
 运行全部示例，并为每个场景保存一份日志。脚本会先把每个 sample publish 到
 `out\genai-samples-validation\publish`，再运行生成的 exe，使验证路径更接近真实应用。

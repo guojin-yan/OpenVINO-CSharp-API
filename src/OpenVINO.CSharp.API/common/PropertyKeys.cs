@@ -56,6 +56,12 @@ namespace OpenVinoSharp
     /// </summary>
     public static class PropertyKeys
     {
+        /// <summary>
+        /// AUTO 为所有候选设备编译并填充缓存（2026.5+；需要 CACHE_DIR/CACHE_PATH）。
+        /// AUTO compiles for all candidate devices to populate the cache (2026.5+; requires CACHE_DIR/CACHE_PATH).
+        /// </summary>
+        public const string IntelAutoCompileForAll = "COMPILE_FOR_ALL";
+
         #region 只读属性 / Read-Only Properties
 
         /// <summary>

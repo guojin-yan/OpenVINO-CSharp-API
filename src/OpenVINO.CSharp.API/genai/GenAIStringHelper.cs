@@ -11,6 +11,16 @@ namespace OpenVinoSharp.GenAI
 
     internal static class GenAIStringHelper
     {
+        public static string? GetOptionalString(IntPtr handle, GenAIStringGetter getter)
+        {
+            UIntPtr size = UIntPtr.Zero;
+            ExceptionStatus status = getter(handle, IntPtr.Zero, ref size);
+            if (status == ExceptionStatus.NOT_FOUND)
+                return null;
+            ExceptionHandler.ThrowOnError(status);
+            return GetString(handle, getter);
+        }
+
         public static string GetString(IntPtr handle, GenAIStringGetter getter)
         {
             UIntPtr nativeSize = UIntPtr.Zero;

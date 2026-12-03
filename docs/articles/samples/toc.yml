@@ -10,6 +10,8 @@
   href: genai-whisper-tutorial.md
 - name: GenAI Visual Language Chat
   href: genai-vlm-tutorial.md
+- name: GenAI Text to Speech
+  href: genai-text-to-speech.md
 - name: YOLO Detection (.NET 10.0)
   href: yolo-net10.md
 - name: YOLO Detection (.NET 4.8)

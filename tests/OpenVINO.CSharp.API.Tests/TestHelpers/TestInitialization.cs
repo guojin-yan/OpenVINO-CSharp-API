@@ -21,6 +21,7 @@ namespace OpenVinoSharp.Tests.TestHelpers
         /// </summary>
         public static void Initialize()
         {
+            TestRuntimeConfiguration.Initialize();
             if (_initialized)
                 return;
 

@@ -1,0 +1,60 @@
+name: Runtime compatibility
+
+on:
+  workflow_call:
+  workflow_dispatch:
+  push:
+    branches: [main, master, develop, csharp3.3]
+    paths:
+      - 'src/OpenVINO.CSharp.API/**'
+      - 'tests/OpenVINO.CSharp.API.Tests/**'
+      - '.github/workflows/runtime-compatibility.yml'
+  pull_request:
+    paths:
+      - 'src/OpenVINO.CSharp.API/**'
+      - 'tests/OpenVINO.CSharp.API.Tests/**'
+      - '.github/workflows/runtime-compatibility.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  compatibility:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runtime: '2026.3.0'
+            property_arrays: 'false'
+            tts: 'false'
+          - runtime: '2026.5.0'
+            property_arrays: 'true'
+            tts: 'true'
+    env:
+      OPENVINO_TEST_EXPECTED_VERSION: ${{ matrix.runtime }}
+      OPENVINO_TEST_EXPECT_PROPERTY_ARRAYS: ${{ matrix.property_arrays }}
+      OPENVINO_TEST_EXPECT_TTS: ${{ matrix.tts }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+      - name: Restore matching GenAI and Core runtime
+        run: dotnet restore tests/OpenVINO.CSharp.API.Tests/OpenVINO.CSharp.API.Tests.csproj -p:OpenVINOGenAIRuntimeVersion=${{ matrix.runtime }}
+      - name: Verify compatibility and speech configuration
+        run: >-
+          dotnet test tests/OpenVINO.CSharp.API.Tests/OpenVINO.CSharp.API.Tests.csproj
+          -c Release -f net8.0 --no-restore
+          -p:GeneratePackageOnBuild=false
+          -p:OpenVINOGenAIRuntimeVersion=${{ matrix.runtime }}
+          --filter "FullyQualifiedName~RuntimeCompatibilityTests|FullyQualifiedName~SpeechGenerationTests|FullyQualifiedName~CoreUnicodePathTests|FullyQualifiedName~GenAIUnitTests"
+          --logger "trx;LogFileName=runtime-${{ matrix.runtime }}.trx"
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: runtime-compatibility-${{ matrix.runtime }}
+          path: tests/OpenVINO.CSharp.API.Tests/TestResults/*.trx

@@ -50,6 +50,7 @@ namespace OpenVinoSharp
         /// <returns>已加载库的句柄 / Loaded library handle.</returns>
         public static IntPtr Load(string libraryPath = null)
         {
+            NativeLibraryResolver.EnsureRegistered();
             if (_isLoaded && _libraryHandle != IntPtr.Zero)
                 return _libraryHandle;
 
@@ -110,6 +111,11 @@ namespace OpenVinoSharp
                 errorMessage = ex.Message;
                 return false;
             }
+        }
+
+        internal static bool IsFunctionAvailable(string functionName)
+        {
+            return NativeSymbolLookup.IsAvailable(Load(), functionName);
         }
 
         /// <summary>

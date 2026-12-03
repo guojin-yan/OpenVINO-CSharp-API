@@ -252,6 +252,20 @@ namespace OpenVinoSharp
             return create_tensor(type, shape);
         }
 
+        /// <summary>使用属性创建远程张量（非空属性需要 2026.4+）/ Creates a remote tensor with properties (2026.4+ for non-empty properties).</summary>
+        public IntPtr CreateTensor(ElementType type, ov_shape_t shape, System.Collections.Generic.IDictionary<string, string> properties)
+        {
+            ThrowIfDisposed();
+            if (properties == null || properties.Count == 0)
+                return create_tensor(type, shape);
+            IntPtr result = IntPtr.Zero;
+            using (var nativeProperties = new NativePropertyArray(properties))
+                ExceptionHandler.ThrowOnError(ov_remote_context_create_tensor_props(
+                    _ptr, (uint)type, shape, nativeProperties.Count, nativeProperties.Items, ref result));
+            return result;
+        }
+
+
         /// <summary>
         /// 创建主机张量（对设备友好的内存）/ Create host tensor (device-friendly memory)
         /// </summary>
