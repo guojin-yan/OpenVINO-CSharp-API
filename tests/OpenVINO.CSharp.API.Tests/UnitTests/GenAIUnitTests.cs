@@ -2,6 +2,7 @@
 // Licensed under the Apache-2.0 License.
 
 using System;
+using System.Collections.Generic;
 using System.IO;
 using OpenVinoSharp;
 using OpenVinoSharp.GenAI;
@@ -317,6 +318,55 @@ namespace OpenVinoSharp.Tests.UnitTests
             Assert.Throws<ArgumentException>(() => new WhisperPipeline("model", string.Empty));
             Assert.Throws<ArgumentException>(() => new VLMPipeline(string.Empty, "CPU"));
             Assert.Throws<ArgumentException>(() => new VLMPipeline("model", string.Empty));
+        }
+
+        [Fact]
+        public void VLMPipeline_RejectsMoreThanFourPropertiesBeforeLoadingNative()
+        {
+            var properties = new Dictionary<string, string>
+            {
+                { "A", "1" }, { "B", "2" }, { "C", "3" }, { "D", "4" }, { "E", "5" }
+            };
+
+            var error = Assert.Throws<ArgumentException>(() => new VLMPipeline("model", "CPU", properties));
+            Assert.Equal("properties", error.ParamName);
+            Assert.Contains("4 property pairs", error.Message);
+        }
+
+        [Fact]
+        public void VLMPipeline_ValidatesTheFourthPropertyKey()
+        {
+            var properties = new Dictionary<string, string>
+            {
+                { "A", "1" }, { "B", "2" }, { "C", "3" }, { "", "4" }
+            };
+
+            var error = Assert.Throws<ArgumentException>(() => new VLMPipeline("model", "CPU", properties));
+            Assert.Equal("properties", error.ParamName);
+            Assert.Contains("Property key cannot be null or empty", error.Message);
+        }
+
+        [OpenVINOGenAIFact]
+        public void VLMPipeline_ZeroThroughFourProperties_ReachNativeModelValidation()
+        {
+            string missingModel = Path.Combine(Path.GetTempPath(), "ov-vlm-missing-" + Guid.NewGuid().ToString("N"));
+            var properties = new Dictionary<string, string>();
+            var available = new[]
+            {
+                new KeyValuePair<string, string>("INFERENCE_NUM_THREADS", "1"),
+                new KeyValuePair<string, string>("NUM_STREAMS", "1"),
+                new KeyValuePair<string, string>("PERFORMANCE_HINT", "LATENCY"),
+                new KeyValuePair<string, string>("ENABLE_CPU_PINNING", "NO")
+            };
+
+            for (int count = 0; count <= available.Length; count++)
+            {
+                // A missing model must reach the native constructor for every supported arity.
+                var error = Assert.Throws<OVException>(() => new VLMPipeline(missingModel, "CPU", properties));
+                Assert.Equal(ExceptionStatus.UNKNOW_EXCEPTION, error.Status);
+                if (count < available.Length)
+                    properties.Add(available[count].Key, available[count].Value);
+            }
         }
     }
 }

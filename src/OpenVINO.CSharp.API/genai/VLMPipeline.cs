@@ -37,7 +37,7 @@ namespace OpenVinoSharp.GenAI
         /// </summary>
         /// <param name="modelsPath">模型目录 / Model directory.</param>
         /// <param name="device">设备名称 / Device name.</param>
-        /// <param name="properties">OpenVINO 或 GenAI 属性键值对 / OpenVINO or GenAI property key-value pairs.</param>
+        /// <param name="properties">最多 4 组 OpenVINO 或 GenAI 属性键值对 / Up to four OpenVINO or GenAI property key-value pairs.</param>
         public VLMPipeline(string modelsPath, string device, IDictionary<string, string>? properties)
         {
             if (string.IsNullOrEmpty(modelsPath))
@@ -212,7 +212,7 @@ namespace OpenVinoSharp.GenAI
                         case 8:
                             return GenAINativeMethods.ov_genai_vlm_pipeline_create(modelPtr, devicePtr, argCount, ref _ptr, propertyPtrs[0], propertyPtrs[1], propertyPtrs[2], propertyPtrs[3], propertyPtrs[4], propertyPtrs[5], propertyPtrs[6], propertyPtrs[7]);
                         default:
-                            throw new ArgumentException("Only 0, 1, 2, or 3 property pairs are supported. / 当前仅支持 0、1、2、3 组属性。", nameof(properties));
+                            throw new ArgumentException("Only 0, 1, 2, 3, or 4 property pairs are supported. / 当前仅支持 0、1、2、3、4 组属性。", nameof(properties));
                     }
                 });
 

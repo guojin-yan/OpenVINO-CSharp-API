@@ -2,6 +2,7 @@
 // Licensed under the Apache-2.0 License.
 
 using System;
+using System.Collections.Generic;
 using OpenVinoSharp.GenAI;
 using Xunit;
 
@@ -42,15 +43,22 @@ namespace OpenVinoSharp.Tests.IntegrationTests
         }
 
         /// <summary>
-        /// VLM Pipeline 应能在提供模型时创建、读写配置，并验证图像 Tensor 数组。
-        /// VLM pipeline should create, read/write config, and validate the image tensor array when a model is provided.
+        /// VLM Pipeline 应能使用四组属性创建、读写配置，并验证图像 Tensor 数组。
+        /// VLM pipeline should create with four properties, read/write config, and validate image tensors.
         /// </summary>
         [OpenVINOGenAIModelFact(VlmModelEnvironmentVariable, "VLM")]
-        public void VLMPipeline_CanCreateConfigureAndValidateImages_WhenModelIsProvided()
+        public void VLMPipeline_CanCreateWithFourPropertiesConfigureAndValidateImages_WhenModelIsProvided()
         {
             string modelPath = OpenVINOGenAIModelFactAttribute.GetModelPath(VlmModelEnvironmentVariable);
+            var properties = new Dictionary<string, string>
+            {
+                { "INFERENCE_NUM_THREADS", "1" },
+                { "NUM_STREAMS", "1" },
+                { "PERFORMANCE_HINT", "LATENCY" },
+                { "ENABLE_CPU_PINNING", "NO" }
+            };
 
-            using (var pipeline = new VLMPipeline(modelPath, "CPU"))
+            using (var pipeline = new VLMPipeline(modelPath, "CPU", properties))
             using (GenerationConfig config = pipeline.GetGenerationConfig())
             {
                 config.SetMaxNewTokens(1);
