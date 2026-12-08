@@ -20,16 +20,15 @@ Intel Distribution [OpenVINO™](https://www.intel.com/content/www/us/en/develop
 
 **OpenVINO C# API is a .NET wrapper library for Intel OpenVINO, enabling C# developers to run deep learning model inference with high performance on Windows, Linux, and macOS. Supports mainstream models like YOLO, ResNet, BERT, etc.**
 
-The current stable version is **OpenVINO™ C# API 3.4.0**, with OpenVINO 2026.5 recommended. Older runtimes retain the features whose native entry points they provide.
+The current stable version is **OpenVINO™ C# API 3.4.1**, with OpenVINO 2026.5 recommended. Older runtimes retain the features whose native entry points they provide.
 
-## 📢 3.4.0 Update Summary
+## 📢 3.4.1 Update Summary
 
-- Aligns with OpenVINO Core / GenAI 2026.5 while preserving existing Core, LLM, Whisper, and VLM usage.
-- Adds text-to-speech wrappers and a WAV sample for the official SpeechT5, Kokoro, and Qwen3-TTS model APIs.
-- Uses Core property arrays for more property pairs, with legacy calls retained for older runtimes.
-- Checks new entry points when used; unused new features do not block existing functionality.
+- VLM pipeline initialization accepts up to four property pairs, allowing more device settings in one call.
+- Preserves existing calls with zero to three pairs, corrects property-limit diagnostics, and adds argument validation regression coverage.
+- Keeps OpenVINO Core / GenAI 2026.5 as the recommended runtime. Upgrade only the API package for this patch; existing matching runtimes can be retained.
 
-[Read the complete 3.4.0 release notes](https://github.com/guojin-yan/OpenVINO-CSharp-API/blob/csharp3.3/docs/release-notes/3.4.0.md) · [API / runtime compatibility](https://github.com/guojin-yan/OpenVINO-CSharp-API/blob/csharp3.3/docs/runtime-compatibility.md) · [Browse all releases](https://github.com/guojin-yan/OpenVINO-CSharp-API/blob/csharp3.3/docs/release-notes/README.md)
+[Read the complete 3.4.1 release notes](https://github.com/guojin-yan/OpenVINO-CSharp-API/blob/csharp3.3/docs/release-notes/3.4.1.md) · [API / runtime compatibility](https://github.com/guojin-yan/OpenVINO-CSharp-API/blob/csharp3.3/docs/runtime-compatibility.md) · [Browse all releases](https://github.com/guojin-yan/OpenVINO-CSharp-API/blob/csharp3.3/docs/release-notes/README.md)
 
 Finally, if you have any questions during use, you can communicate and contact me. We also welcome C# developers to join OpenVINO™ C# API development.
 
