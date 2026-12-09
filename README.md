@@ -20,16 +20,15 @@
 
 **OpenVINO C# API 是 Intel OpenVINO 的 .NET 封装库，让 C# 开发者能够在 Windows、Linux、macOS 上高性能运行深度学习模型推理，支持 YOLO、ResNet、BERT 等主流模型。**
 
-当前稳定版本为 **OpenVINO™ C# API 3.4.0**，推荐配套 OpenVINO 2026.5 runtime；旧 runtime 按实际使用的功能保持兼容。
+当前稳定版本为 **OpenVINO™ C# API 3.4.1**，推荐配套 OpenVINO 2026.5 runtime；旧 runtime 按实际使用的功能保持兼容。
 
-## 📢 3.4.0 更新摘要
+## 📢 3.4.1 更新摘要
 
-- 对齐 OpenVINO Core / GenAI 2026.5，保留现有 Core、LLM、Whisper 和 VLM 使用方式；
-- 新增文本转语音封装及 WAV 输出示例，支持官方 SpeechT5、Kokoro、Qwen3-TTS 模型接口；
-- Core 属性数组入口支持更多属性；旧 runtime 继续使用原有调用路径；
-- 新功能按实际入口检查能力，不因未使用的新接口而阻止旧功能运行。
+- VLM 管线初始化支持最多 4 组属性，可在同一次创建中传入更多设备配置；
+- 保留现有 0～3 组属性的调用方式，修正属性数量提示并补充参数校验回归；
+- 继续推荐 OpenVINO Core / GenAI 2026.5，本次只需升级 API 包，无需更换已有配套 runtime。
 
-[查看 3.4.0 完整版本说明](https://github.com/guojin-yan/OpenVINO-CSharp-API/blob/csharp3.3/docs/release-notes/3.4.0.md) · [API / runtime 兼容说明](https://github.com/guojin-yan/OpenVINO-CSharp-API/blob/csharp3.3/docs/runtime-compatibility.md) · [查看全部版本记录](https://github.com/guojin-yan/OpenVINO-CSharp-API/blob/csharp3.3/docs/release-notes/README.md)
+[查看 3.4.1 完整版本说明](https://github.com/guojin-yan/OpenVINO-CSharp-API/blob/csharp3.3/docs/release-notes/3.4.1.md) · [API / runtime 兼容说明](https://github.com/guojin-yan/OpenVINO-CSharp-API/blob/csharp3.3/docs/runtime-compatibility.md) · [查看全部版本记录](https://github.com/guojin-yan/OpenVINO-CSharp-API/blob/csharp3.3/docs/release-notes/README.md)
 
 最后，如果各位在使用中有什么问题，可以与我沟通联系，也欢迎广大C#开发者加入到OpenVINO™ C# API 开发中。
 

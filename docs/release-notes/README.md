@@ -12,6 +12,7 @@ changes, compatibility notes, migration guidance, and known limitations.
 
 | API 版本 | OpenVINO Core | OpenVINO GenAI | 发布日期 | 类型 | 详细说明 |
 | --- | --- | --- | --- | --- | --- |
+| 3.4.1 | 2026.5.0 | 2026.5.0.0 | 2026-12-09 | 维护更新 / Patch | [查看说明](3.4.1.md) |
 | 3.4.0 | 2026.5.0 | 2026.5.0.0 | 2026-12-03 | 功能更新 / Minor | [查看说明](3.4.0.md) |
 | 3.3.1 | 2026.3.0 | 2026.3.0.0 | 2026-08-05 | 兼容性更新 / Maintenance | [查看说明](3.3.1.md) |
 

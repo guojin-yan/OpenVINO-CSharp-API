@@ -11,17 +11,17 @@
     <AssemblyName>OpenVINO.CSharp.API</AssemblyName>
     <RootNamespace>OpenVinoSharp</RootNamespace>
 	
-    <Version>3.4.0</Version>
+    <Version>3.4.1</Version>
     <Authors>Guojin Yan</Authors>
     <Company>Guojin Yan</Company>
     <Product>OpenVINO C# API</Product>
-    <Description>OpenVINO C# API 3.4.0 - .NET wrappers aligned with OpenVINO 2026.5, optional GenAI text-to-speech, and runtime capability checks.</Description>
-    <PackageDescription>OpenVINO C# API 3.4.0 aligns with the OpenVINO 2026.5 C API and optional GenAI C API. It adds text-to-speech, property-array APIs, and on-demand entry-point checks while retaining legacy Core property calls on older runtimes. Supports .NET Framework 4.6-4.8, .NET Core 3.1, and .NET 5-10 with separate native runtime NuGet packages.</PackageDescription>
+    <Description>OpenVINO C# API 3.4.1 - .NET wrappers aligned with OpenVINO 2026.5, VLM initialization with up to four property pairs, and optional GenAI text-to-speech.</Description>
+    <PackageDescription>OpenVINO C# API 3.4.1 supports up to four property pairs when creating a VLM pipeline, preserving existing zero-to-three-property calls. It retains OpenVINO 2026.5 alignment, optional GenAI text-to-speech, property-array APIs, and on-demand runtime capability checks. Supports .NET Framework 4.6-4.8, .NET Core 3.1, and .NET 5-10 with separate native runtime NuGet packages.</PackageDescription>
     <PackageProjectUrl>https://github.com/guojin-yan/OpenVINO-CSharp-API</PackageProjectUrl>
     <RepositoryUrl>https://github.com/guojin-yan/OpenVINO-CSharp-API</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageTags>OpenVINO;OpenVINO.GenAI;GenAI;CSharp-API;C#-API;DeepLearning;AI;Inference;LLM;Whisper;VLM;TTS;Speech;PInvoke;NuGet</PackageTags>
-    <PackageReleaseNotes>3.4.0: aligned with OpenVINO 2026.5; added GenAI text-to-speech and all 56 new speech C entry points; wrapped 9 Core property-array and color-plane entry points; added on-demand capability probes and legacy Core fallbacks. New functions require their native exports only when used. See docs/release-notes/3.4.0.md for compatibility and limitations.</PackageReleaseNotes>
+    <PackageReleaseNotes>3.4.1: VLM pipeline initialization now accepts up to four property pairs; existing zero-to-three-property calls remain compatible. Corrected property-limit diagnostics and added constructor dispatch regression coverage. Recommended Core / GenAI runtime remains 2026.5.0; no runtime replacement is required for this patch. See docs/release-notes/3.4.1.md for compatibility and limitations.</PackageReleaseNotes>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <NeutralLanguage>zh</NeutralLanguage>
     <LangVersion Condition="'$(TargetFramework)' == 'net46' or '$(TargetFramework)' == 'net461' or '$(TargetFramework)' == 'net462' or '$(TargetFramework)' == 'net47' or '$(TargetFramework)' == 'net471' or '$(TargetFramework)' == 'net472' or '$(TargetFramework)' == 'net48' or '$(TargetFramework)' == 'net481'">8.0</LangVersion>

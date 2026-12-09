@@ -12,8 +12,9 @@ native entry points it provides.
 | 托管 API | Core runtime NuGet | GenAI runtime NuGet（可选） | 说明 |
 | --- | --- | --- | --- |
 | 3.3.1（已发布） | 2026.3.0 | 2026.3.0 | 上一稳定版本的对齐组合 |
-| 3.4.0 | 2026.5.0 | 2026.5.0 | 当前推荐组合，包含 TTS |
-| 3.4.0 | 2026.3.0 | 2026.3.0 | 既有功能兼容路径；不包含 TTS 和属性数组入口 |
+| 3.4.1 | 2026.5.0 | 2026.5.0 | 当前推荐组合；VLM 初始化最多四组属性，包含 TTS |
+| 3.4.0 | 2026.5.0 | 2026.5.0 | 前一版本的对齐组合，包含 TTS |
+| 3.4.0–3.4.1 | 2026.3.0 | 2026.3.0 | 既有功能兼容路径；不包含 TTS 和属性数组入口 |
 
 GenAI 官方归档版本为 `2026.5.0.0`，其 NuGet runtime 版本为 `2026.5.0`。
 Core 与 GenAI 同时使用时，应来自同一套官方 runtime 发行版。GenAI runtime 包已经包含
@@ -35,6 +36,7 @@ release and avoid deploying another Core version alongside them.
 | 预处理颜色平面名称 | 新数组入口，或旧变参入口 | 旧调用最多四个平面名称 |
 | AUTO `COMPILE_FOR_ALL` 属性 | 官方 2026.5+ 的 AUTO 插件，并配置缓存目录 | 由插件验证属性，不仅由 C 导出符号判断 |
 | LLM、Whisper、VLM | 所调用的 GenAI 入口 | 不要求具备 TTS 入口 |
+| VLM 初始化四组属性（API 3.4.1+） | 既有 `ov_genai_vlm_pipeline_create` 变参入口；已验证 2026.3 / 2026.5 的原生调用 | 不依赖 Core 属性数组入口；超过四组在进入原生调用前报错 |
 | 文本转语音、语音生成配置 | 对应 `ov_genai_*speech*` 入口，官方 2026.5+ | 使用时报告缺失入口；其余功能继续可用 |
 
 上述版本是对应官方接口的引入版本。定制 runtime 可能裁剪或回移植功能，因此实际导出
@@ -91,5 +93,5 @@ and use separate processes to test different runtime versions.
 `OPENVINO_GENAI_TTS_MODEL_DIR` 指定支持默认说话人的已导出模型；未提供时明确跳过。
 其他操作系统、GPU、实际语音模型及部署设备应由应用在目标环境中回归验证。
 
-参见 [3.4.0 版本说明](release-notes/3.4.0.md) 和
+参见 [3.4.1 版本说明](release-notes/3.4.1.md)、[3.4.0 版本说明](release-notes/3.4.0.md) 和
 [TTS 示例](articles/samples/genai-text-to-speech.md)。

@@ -1,6 +1,9 @@
 - name: 版本索引 / Release Index
   href: README.md
 
+- name: 3.4.1
+  href: 3.4.1.md
+
 - name: 3.4.0
   href: 3.4.0.md
 
